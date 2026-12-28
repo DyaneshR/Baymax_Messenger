@@ -120,9 +120,12 @@ function startGuessing() {
     guessForm.hidden = false;
     if (!reducedMotion.matches) handoffVideo.preload = "auto";
     letterHint.textContent = `The nickname has ${slots.length} letters.`;
-    const hint = guessForm.dataset.firstHint;
-    say("What’s your nickname?", hint || "The sender gave me a nickname to check. I can give you clues if you get stuck.");
-    nickname.focus();
+    say("What’s your nickname?", "");
+    if (window.matchMedia("(max-height: 600px), (pointer: coarse)").matches) {
+        greeting.focus({ preventScroll: true });
+    } else {
+        nickname.focus({ preventScroll: true });
+    }
 }
 
 function showClue(result) {

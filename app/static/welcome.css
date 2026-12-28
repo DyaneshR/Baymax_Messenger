@@ -222,3 +222,20 @@ body:has(#welcome:not([hidden])) {
     #welcome:has(#guessForm:not([hidden])) .messenger-stage { width: 30svh; }
     #letters { margin: 6px auto 12px; }
 }
+
+#welcome:has(#guessForm:not([hidden])) #subtitle:empty { display: none; }
+@media (min-width: 560px) and (max-height: 520px) {
+    #welcome:has(#guessForm:not([hidden])) {
+        width: min(100%, 780px);
+        display: grid;
+        grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+        grid-template-areas: "label label" "figure prompt" "figure form";
+        align-items: center;
+        column-gap: 18px;
+    }
+    #welcome:has(#guessForm:not([hidden])) .welcome-scene { display: contents; }
+    #welcome:has(#guessForm:not([hidden])) .welcome-tools { grid-area: label; }
+    #welcome:has(#guessForm:not([hidden])) .messenger-stage { grid-area: figure; width: min(100%, 56svh); }
+    #welcome:has(#guessForm:not([hidden])) .dialogue { grid-area: prompt; }
+    #guessForm { grid-area: form; }
+}

@@ -113,7 +113,39 @@ function setupAfterLetter(scene, delivery, say) {
     }
 
     finishSmile.addEventListener("click", showToast);
-    document.getElementById("skipHug").addEventListener("click", showRating);
+    const yes = document.getElementById("acceptHug");
+    const no = document.getElementById("skipHug");
+    const failure = document.getElementById("hugSaveFailure");
+    let hugAnswer;
+    function continueAfterChoice() {
+        failure.hidden = true;
+        if (hugAnswer === "yes") playHug();
+        else showRating();
+    }
+    async function chooseHug(answer) {
+        if (yes.disabled || scene.dataset.pose !== "invite") return;
+        yes.disabled = no.disabled = true;
+        hugAnswer = answer;
+        failure.hidden = true;
+        try {
+            const response = await fetch("/hug-choice", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ round_id: document.getElementById("guessForm").dataset.round, answer })
+            });
+            if (!response.ok) throw new Error("Save failed");
+            const result = await response.json();
+            if (!(ratingPreview ? result.preview : result.saved)) throw new Error("Save failed");
+            continueAfterChoice();
+        } catch {
+            failure.hidden = false;
+        } finally {
+            yes.disabled = no.disabled = false;
+        }
+    }
+    yes.addEventListener("click", () => chooseHug("yes"));
+    no.addEventListener("click", () => chooseHug("no"));
+    document.getElementById("continueHugUnsaved").addEventListener("click", continueAfterChoice);
     function completeHug() {
         if (scene.dataset.pose !== "hug") return;
         window.clearTimeout(hugTimer);
@@ -146,7 +178,7 @@ function setupAfterLetter(scene, delivery, say) {
         if (hugReducedMotion.matches) showStillHug();
     });
 
-    document.getElementById("acceptHug").addEventListener("click", async () => {
+    async function playHug() {
         if (scene.dataset.pose !== "invite") return;
         hug.hidden = true;
         scene.dataset.pose = "hug";
@@ -170,7 +202,7 @@ function setupAfterLetter(scene, delivery, say) {
         } catch {
             showStillHug();
         }
-    });
+    }
 
     return function showKeepsakesEnding(keepsakes) {
         const content = keepsakes.wish;

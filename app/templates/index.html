@@ -9,7 +9,7 @@
     <title>A Little Something For You</title>
 
     <link rel="stylesheet" href="/static/style.css?v=coffee-stationery6">
-    <link rel="stylesheet" href="/static/welcome.css?v=letter-handoff1">
+    <link rel="stylesheet" href="/static/welcome.css?v=nickname-layout2">
     <link rel="stylesheet" href="/static/reactions.css?v=deflation1">
     {% from 'theme.html' import page_styles, snowfall %}
     {{ page_styles() }}
@@ -61,7 +61,7 @@
             </div>
 
         </div>
-        <form id="guessForm" data-round="{{ round_id }}" data-first-hint="{{ first_hint }}" hidden>
+        <form id="guessForm" data-round="{{ round_id }}" hidden>
             <div id="letters" aria-hidden="true">
                 {% for _ in range(nickname_length) %}<span></span>{% endfor %}
             </div>
@@ -77,7 +77,11 @@
         <div id="afterLetter" hidden>
             <div id="hugChoice">
                 <button type="button" id="acceptHug">Yes, please</button>
-                <button type="button" class="secondary" id="skipHug">Skip the hug</button>
+                <button type="button" class="secondary" id="skipHug">No, thanks</button>
+            </div>
+            <div id="hugSaveFailure" hidden>
+                <p role="alert">Something went wrong. You can try again or continue.</p>
+                <button type="button" class="secondary" id="continueHugUnsaved">Continue anyway</button>
             </div>
             <div id="smileCheck" hidden>
                 <p id="ratingError" role="alert"></p>
@@ -150,8 +154,8 @@
     </main>
 
     <script src="/static/script.js?v=hintlink1"></script>
-    <script src="/static/reactions.js?v=wish-pages1"></script>
-    <script src="/static/welcome.js?v=deflation1"></script>
+    <script src="/static/reactions.js?v=hug-invite2"></script>
+    <script src="/static/welcome.js?v=nickname-layout2"></script>
 
 </body>
 </html>

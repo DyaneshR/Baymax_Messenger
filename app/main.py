@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 import logging
 from pathlib import Path
+from typing import Literal
 import os
 from secrets import token_urlsafe
 
@@ -100,6 +101,10 @@ class SmileRating(RoundRequest):
     score: int = Field(strict=True, ge=1, le=10)
 
 
+class HugAnswer(RoundRequest):
+    answer: Literal["yes", "no"]
+
+
 class Guess(RoundRequest):
     nickname: str = Field(min_length=1, max_length=64)
 
@@ -134,7 +139,6 @@ async def home(request: Request):
             "nickname_length": len(delivery.nickname),
             "skip_mission": hosted,
             "rating_preview": preview_mode,
-            "first_hint": delivery.clues[0] if hosted else "",
         },
         headers={"Cache-Control": "no-store"},
     )
@@ -177,7 +181,7 @@ async def check_guess(guess: Guess, request: Request, response: Response):
         hosted_rounds.save(response, guess.round_id, state)
     return {
         "correct": False,
-        "clue": clues[min(state.misses if hosted else state.misses - 1, len(clues) - 1)],
+        "clue": clues[state.misses - 1],
         "revealed": answer[:min(state.misses, len(answer) - 1)],
         "misses": state.misses,
     }
@@ -215,6 +219,15 @@ async def finish_letter(payload: RoundRequest, request: Request, response: Respo
 
 @app.post("/rating")
 async def save_rating(payload: SmileRating, request: Request, response: Response):
+    return await save_feedback(payload, request, response, "smile-ratings", {"score": payload.score})
+
+
+@app.post("/hug-choice")
+async def save_hug(payload: HugAnswer, request: Request, response: Response):
+    return await save_feedback(payload, request, response, "hug-choices", {"answer": payload.answer})
+
+
+async def save_feedback(payload: RoundRequest, request: Request, response: Response, folder: str, fields: dict):
     response.headers["Cache-Control"] = "no-store"
     state = get_round(payload, request)
     if not state.solved or not is_sealed(request):
@@ -223,23 +236,23 @@ async def save_rating(payload: SmileRating, request: Request, response: Response
     if preview_mode:
         return {"saved": False, "preview": True}
     if not (os.environ.get("BLOB_STORE_ID") or os.environ.get("BLOB_READ_WRITE_TOKEN")):
-        raise HTTPException(status_code=503, detail="Rating storage is not configured.")
+        raise HTTPException(status_code=503, detail="Feedback storage is not configured.")
     # One object per delivery and puzzle round makes retries replace the same record.
     record_id = sha256(f"{delivery.delivery_id}:{payload.round_id}".encode()).hexdigest()
     record = {
-        "score": payload.score,
+        **fields,
         "recorded_at": datetime.now(timezone.utc).isoformat(),
         "delivery_id": delivery.delivery_id,
     }
     try:
         await blob.put_blob(
-            f"smile-ratings/{record_id}.json",
+            f"{folder}/{record_id}.json",
             json.dumps(record).encode("utf-8"),
             access="private",
             content_type="application/json",
             allow_overwrite=True,
         )
     except Exception:
-        logging.getLogger(__name__).warning("Smile rating storage failed.")
-        raise HTTPException(status_code=503, detail="Please try saving your rating again.") from None
+        logging.getLogger(__name__).warning("Feedback storage failed for %s.", folder)
+        raise HTTPException(status_code=503, detail="Please try saving your response again.") from None
     return {"saved": True}
