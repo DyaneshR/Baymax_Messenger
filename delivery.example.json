@@ -1,0 +1,19 @@
+{
+  "delivery_id": "coffee-demo",
+  "nickname": "Mochi",
+  "clues": [
+    "It’s something soft and round. I checked. It isn’t me.",
+    "It’s a chewy rice cake from Japan.",
+    "Sometimes it has ice cream inside. I am told this is an excellent idea.",
+    "The last three letters sound like “chee”."
+  ],
+  "letter": [
+    "Dear friend,",
+    "Here is a sample note for the coffee break you have earned today.",
+    "Wishing you a bright year ahead!"
+  ],
+  "wish": [
+    "Here’s to more good days and good coffee.",
+    "May there always be time for another cup together."
+  ]
+}

@@ -1,0 +1,224 @@
+body:has(#welcome:not([hidden])) {
+    background: radial-gradient(ellipse at 50% 35%, #e9f2fa 5%, #dcebf6 96%);
+}
+
+#welcome {
+    width: min(100%, 530px);
+    padding: clamp(14px, 3vh, 32px) 20px 28px;
+    text-align: center;
+    color: #203f59;
+}
+
+.welcome-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    font: 600 12px/1.4 "Segoe UI", sans-serif;
+}
+
+.delivery-label {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #436782;
+}
+
+.delivery-label::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: #ef7869;
+}
+
+#greetingTap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    color: #305575;
+}
+#welcome:not([data-pose="hello"]) #greetingTap { display: none; }
+#greetingTap span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font: 600 13px/1.4 "Segoe UI", sans-serif;
+}
+
+.welcome-scene { display: flex; flex-direction: column; }
+.welcome-scene > .messenger-stage { order: -1; }
+
+.messenger-stage {
+    position: relative;
+    margin: 6px auto 12px;
+    width: min(100%, 470px, 55vh);
+    width: min(100%, 470px, 55svh);
+}
+
+/* The figure stays in the layout while the hug clip overlays it. */
+.companion-figure {
+    position: relative;
+    transform-origin: 50% 92%;
+}
+.companion-figure img { display: block; width: 100%; height: auto; }
+.companion-figure video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+.companion-figure video[data-playing] { opacity: 1; }
+.companion-figure:has(video[data-playing]) img { visibility: hidden; }
+.dialogue h1 {
+    font-size: clamp(32px, 7vw, 44px);
+    margin-bottom: 12px;
+}
+
+#subtitle {
+    max-width: 38ch;
+    margin: 0 auto;
+    color: #47647a;
+    font: 400 clamp(17px, 3vw, 19px)/1.55 "Segoe UI", sans-serif;
+    min-height: 3.1em;
+}
+
+#continueButton {
+    margin-top: 26px;
+    padding: 16px 28px;
+    background: #285b80;
+    border-radius: 32px;
+    box-shadow: 0 5px 12px #285b8026;
+    font: 600 17px "Segoe UI", sans-serif;
+}
+
+#continueButton::after {
+    content: " →";
+    margin-left: 10px;
+}
+
+#continueButton:hover {
+    background: #1a4363;
+}
+
+/* Keep the next action visible on short portrait screens. */
+@media (max-width: 360px), (max-height: 600px) {
+    #welcome { padding: 10px 14px 16px; }
+    .messenger-stage { width: min(100%, 46svh); margin: 0 auto 6px; }
+    .dialogue h1 { font-size: clamp(23px, 8.3vw, 32px); margin-bottom: 8px; }
+    #subtitle { font-size: 16px; line-height: 1.42; }
+    #continueButton { margin-top: 14px; padding: 13px 21px; }
+    .delivery-label { letter-spacing: 1px; font-size: 11px; }
+}
+
+/* Keep the form and the current clue together on small screens. */
+#welcome:has(#guessForm:not([hidden])) .messenger-stage {
+    width: min(100%, 350px, 38svh);
+}
+
+#welcome:has(#guessForm:not([hidden])) h1 {
+    font-size: clamp(23px, 6vw, 37px);
+    text-wrap: balance;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#letters {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 16px auto 20px;
+}
+
+#letters span {
+    width: clamp(28px, 8vw, 40px);
+    height: 40px;
+    border-bottom: 2px solid #87a7be;
+    font: 600 25px/38px "Segoe UI", sans-serif;
+}
+
+#letters span:not(:empty) {
+    border-color: #285b80;
+}
+
+.guess-row {
+    margin: auto;
+    max-width: 370px;
+    display: flex;
+    gap: 8px;
+    font: 16px "Segoe UI", sans-serif;
+}
+
+#nickname {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 17px;
+    color: #203f59;
+    font: inherit;
+    background: #fff;
+    border: 1px solid #87a7be;
+    border-radius: 26px;
+}
+
+#nickname:focus {
+    outline: 2px solid #285b80;
+    outline-offset: 1px;
+}
+
+#checkButton {
+    background: #285b80;
+    border-radius: 26px;
+    padding: 13px 20px;
+    font-weight: 600;
+}
+
+#checkButton:hover { background: #1a4363; }
+#checkButton:disabled { opacity: .6; cursor: wait; }
+
+#guessError:not(:empty) {
+    margin-top: 12px;
+    font: 16px "Segoe UI", sans-serif;
+    color: #873847;
+}
+
+
+.success-heart {
+    display: none;
+    position: absolute;
+    top: 8%;
+    left: 63%;
+    color: #c63e55;
+    font-size: clamp(20px, 5vw, 28px);
+}
+
+[data-pose="offer"] .success-heart { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-pose="offer"] .success-heart {
+        animation: little-heart 1.8s ease-out both;
+    }
+}
+
+@keyframes little-heart {
+    0% { opacity: 0; transform: translateY(8px) scale(.5); }
+    25%, 66% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(-16px); }
+}
+
+@media (max-height: 600px) {
+    #welcome:has(#guessForm:not([hidden])) .messenger-stage { width: 30svh; }
+    #letters { margin: 6px auto 12px; }
+}

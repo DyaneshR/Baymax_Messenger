@@ -1,0 +1,39 @@
+{% macro snowfall() %}
+<div class="winter-sky" aria-hidden="true">
+    {% for i in range(70) %}
+    <i class="snow-speck" style="--x:{{ (i * 37 + 3) % 101 }}%; --y:{{ (i * 43 + 7) % 100 }}%; --r:{{ 1.4 + ((i * 13) % 29 / 28) ** 2 * 2.6 }}px; --alpha:{{ 0.35 + (i * 19 % 45) / 100 }}; --fall:{{ 24 + i * 7 % 25 }}s; --delay:-{{ (i * 113 % 997) / 1000 * (24 + i * 7 % 25) }}s; --tilt:{{ i * 41 % 180 }}deg"></i>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro page_styles() %}
+<style>
+    :root { color-scheme: only light; }
+    body { isolation: isolate; }
+    .winter-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .snow-speck {
+        position: absolute; left: var(--x); top: -5px;
+        width: var(--r); height: calc(var(--r) * .7); border-radius: 50%;
+        background: #fff; box-shadow: 0 0 1px #708399; opacity: var(--alpha);
+        animation: flake-fall var(--fall) linear var(--delay) infinite,
+                   flake-drift 5s ease-in-out var(--delay) infinite alternate;
+    }
+    @keyframes flake-fall {
+        from { transform: translateY(0) rotate(var(--tilt)); }
+        to { transform: translateY(calc(100vh + 8px)) rotate(var(--tilt)); }
+    }
+    @keyframes flake-drift { from { translate: -5px 0; } to { translate: 5px 0; } }
+    @media (prefers-reduced-motion: reduce) {
+        .snow-speck { animation: none; top: var(--y); transform: rotate(var(--tilt)); }
+    }
+    #wishPage {
+        width: min(90%, 36rem);
+        margin-block: 24px;
+        padding: clamp(24px, 6vw, 56px);
+        border-block: 1px solid #997a65;
+        text-align: center;
+    }
+    #wishMessage { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.2rem; line-height: 1.7; }
+    #openWish, #nextWish { margin-top: 1.25rem; }
+</style>
+{% endmacro %}

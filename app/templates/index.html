@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Something For You</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=coffee-stationery6">
+    <link rel="stylesheet" href="/static/welcome.css?v=letter-handoff1">
+    <link rel="stylesheet" href="/static/reactions.css?v=deflation1">
+    {% from 'theme.html' import page_styles, snowfall %}
+    {{ page_styles() }}
+</head>
+
+<body>
+    {{ snowfall() }}
+
+    <section id="welcome" data-pose="hello" data-skip-mission="{{ 'true' if skip_mission else 'false' }}" data-rating-preview="{{ 'true' if rating_preview else 'false' }}" aria-labelledby="greeting" hidden>
+        <div class="welcome-tools">
+            <span id="sceneLabel" class="delivery-label">Special delivery</span>
+        </div>
+
+        <audio id="narration" preload="none" src="/static/welcome.wav"></audio>
+        <div class="welcome-scene">
+            <div class="dialogue" aria-live="polite" aria-atomic="true">
+                <h1 id="greeting" tabindex="-1">Hello. I am Baymax.</h1>
+                <p id="subtitle">Your personal healthcare companion.</p>
+            </div>
+            <div class="messenger-stage">
+                <div class="companion-figure" aria-hidden="true">
+                    <img src="/static/welcome-companion.png" width="416" height="400" alt="">
+                    <video id="companionVideo" src="/static/welcome-companion.webm" preload="none" muted loop playsinline disablepictureinpicture></video>
+                </div>
+                <img class="resting-companion" src="/static/deflated-companion.svg" alt="">
+                <svg id="airPuffs" aria-hidden="true" viewBox="0 0 100 54" fill="none"
+                     stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                    <path d="M7 21C30 21 42 6 60 6Q77 6 72 16"/>
+                    <path d="M12 29Q45 21 87 25"/>
+                    <path d="M16 36C34 34 43 47 61 47Q75 47 72 39"/>
+                </svg>
+                <div class="hug-media" aria-hidden="true">
+                    <img src="/static/hug-companion.png?v=hug-fade1" width="416" height="400" alt="" loading="lazy">
+                    <video id="hugVideo" src="/static/hug-companion.webm?v=hug-fade1" preload="none" muted playsinline disablepictureinpicture></video>
+                </div>
+                <span class="success-heart" aria-hidden="true">♥</span>
+                <div class="handoff-media" aria-hidden="true">
+                    <img src="/static/letter-handoff.png?v=coffee-clip1" width="416" height="400" alt="">
+                    <video id="handoffVideo" src="/static/letter-handoff.webm?v=coffee-clip1" preload="none" muted playsinline disablepictureinpicture></video>
+                </div>
+                <button type="button" id="greetingTap" hidden><span>Tap Baymax to hear his greeting</span></button>
+                <div id="ratingChoices" role="group" aria-labelledby="greeting" aria-describedby="subtitle" hidden>
+                    {% for score in range(1, 11) %}
+                    <button type="button" data-score="{{ score }}" aria-label="{{ score }} out of 10" style="--face-order: {{ loop.index0 }}">
+                        <span class="smile-face" aria-hidden="true"></span>{{ score }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+        <form id="guessForm" data-round="{{ round_id }}" data-first-hint="{{ first_hint }}" hidden>
+            <div id="letters" aria-hidden="true">
+                {% for _ in range(nickname_length) %}<span></span>{% endfor %}
+            </div>
+            <p id="letterHint" class="visually-hidden" aria-live="polite"></p>
+            <div class="guess-row">
+                <label class="visually-hidden" for="nickname">Your nickname</label>
+                <input id="nickname" type="text" required maxlength="64" autocomplete="off"
+                       spellcheck="false" placeholder="Your nickname" aria-describedby="letterHint">
+                <button type="submit" id="checkButton">Check</button>
+            </div>
+            <p id="guessError" role="alert"></p>
+        </form>
+        <div id="afterLetter" hidden>
+            <div id="hugChoice">
+                <button type="button" id="acceptHug">Yes, please</button>
+                <button type="button" class="secondary" id="skipHug">Skip the hug</button>
+            </div>
+            <div id="smileCheck" hidden>
+                <p id="ratingError" role="alert"></p>
+                <button type="button" class="secondary" id="finishSmile">Skip the rating</button>
+            </div>
+        </div>
+        <button type="button" id="openWish" hidden>One more wish</button>
+        <button type="button" id="continueButton">What’s that letter?</button>
+    </section>
+
+    <section id="wishPage" aria-labelledby="wishTitle" hidden>
+        <h1 id="wishTitle" tabindex="-1">A wish for you</h1>
+        <p id="wishMessage"></p>
+        <button id="nextWish" type="button" hidden>Next wish</button>
+    </section>
+
+    <main class="container" id="delivery" tabindex="-1" hidden>
+
+        <div id="sealedLetter">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+        <h1>Something is waiting for you.</h1>
+
+        <p class="description">
+            A little note, made with care.
+            Open it whenever you're ready.
+        </p>
+
+        <div class="envelope-wrapper" id="envelope">
+
+            <div class="envelope">
+
+                <div class="letter" aria-hidden="true"></div>
+
+                <div class="envelope-back"></div>
+                <div class="flap"></div>
+                <div class="pocket"></div>
+
+                <div class="seal">♡</div>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="openButton" aria-controls="readingPanel">
+            Open your letter ♡
+        </button>
+
+        </div>
+
+        <article id="readingPanel" aria-labelledby="readingTitle" hidden>
+            <div class="letter-reading-area">
+                <h1 id="readingTitle" tabindex="-1">A letter for you</h1>
+                <div id="letterText"></div>
+            </div>
+            <button type="button" id="finishedReading">I’m done reading</button>
+            <div id="sealConfirm" hidden>
+                <p id="sealWarning" tabindex="-1">Sealing makes this letter disappear. Take another moment if you’d like.</p>
+                <button type="button" id="sealLetter">Seal the letter</button>
+                <button type="button" id="keepReading">Keep reading</button>
+            </div>
+        </article>
+        <section id="letterSealed" aria-labelledby="sealedTitle" hidden>
+            <h1 id="sealedTitle" tabindex="-1">Letter sealed</h1>
+            <p>This letter has already been read in this browser.</p>
+            <button type="button" id="stayWithBaymax" hidden>Continue with Baymax</button>
+        </section>
+        <p id="deliveryError" role="alert"></p>
+
+    </main>
+
+    <script src="/static/script.js?v=hintlink1"></script>
+    <script src="/static/reactions.js?v=wish-pages1"></script>
+    <script src="/static/welcome.js?v=deflation1"></script>
+
+</body>
+</html>

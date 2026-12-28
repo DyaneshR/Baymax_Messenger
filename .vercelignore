@@ -1,0 +1,12 @@
+/delivery.json
+/.venv/
+/references/
+/.env*
+/.git/
+/.private-tools/
+/private_share.py
+/app/__pycache__/
+/app/templates/practise.svg
+/AGENTS.md
+/PROGRESS.md
+/NARRATION.md

@@ -1,0 +1,295 @@
+/* Keep Baymax's feet planted as he loses air. */
+[data-air="1"] .companion-figure { transform: scale(.96, .87); }
+[data-air="2"] .companion-figure { transform: scale(.88, .66); }
+[data-air="flat"] .companion-figure {
+    opacity: 0;
+    transform: scale(.86, .38);
+}
+
+.resting-companion {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-air="flat"] .resting-companion { opacity: 1; }
+
+#airPuffs {
+    position: absolute;
+    top: var(--leak-height, 30%);
+    left: 65%;
+    width: 26%;
+    color: #5688a7;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-air="2"] { --leak-height: 49%; }
+[data-air="flat"] { --leak-height: 65%; }
+
+@keyframes listen-tilt {
+    0%, 100% { rotate: 0deg; }
+    38%, 58% { rotate: -2deg; }
+}
+@keyframes count-two-nods {
+    0%, 48%, 100% { scale: 1; }
+    24%, 73% { scale: 1 .965; }
+}
+@keyframes farewell-nod {
+    0%, 100% { scale: 1; }
+    43% { scale: 1.015 .975; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .companion-figure { transition: transform .6s ease, opacity .22s ease; }
+    [data-air="flat"] .companion-figure { transition-delay: 0s, .24s; }
+    .resting-companion { transition: opacity .22s ease; }
+    [data-air="flat"] .resting-companion { transition-delay: .24s; }
+    [data-reaction="listening"] .companion-figure { animation: listen-tilt 1.15s ease-in-out; }
+    [data-reaction="smiling"] .companion-figure { animation: count-two-nods 1.2s ease-in-out .5s; }
+    [data-pose="offer"] .success-heart { animation-delay: .55s; }
+    [data-pose="cheer"] .companion-figure { animation: farewell-nod .95s ease-out; }
+}
+
+/* Letter reading and optional ending. */
+#finishedReading {
+    display: block;
+    margin: 12px auto 0;
+    background: transparent;
+    color: #773f48;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 12px;
+}
+#finishedReading[hidden] { display: none; }
+#delivery:has(#finishedReading:not([hidden])) .footer { margin-top: 12px; }
+#welcome:has(#afterLetter:not([hidden])) .messenger-stage {
+    width: var(--after-letter-stage, min(100%, 420px, 42svh));
+    overflow: hidden;
+}
+.hug-media {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+#welcome[data-pose="hug"] .messenger-stage { isolation: isolate; }
+#welcome[data-pose="hug"] .hug-media { display: block; }
+.hug-media :is(video, img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+}
+[data-hug-media="video"] .hug-media video,
+[data-hug-media="still"] .hug-media img { opacity: 1; }
+[data-hug-media="video"] .companion-figure,
+[data-hug-media="still"] .companion-figure { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    #welcome[data-pose="hug"] .companion-figure,
+    #welcome[data-pose="hug"] .hug-media video {
+        transition: opacity var(--hug-crossfade-time, 180ms) ease-in-out;
+    }
+    #welcome[data-pose="hug"] .hug-media { mix-blend-mode: plus-lighter; }
+}
+
+/* The composited letter sits behind Baymax's fingertips in both assets. */
+.handoff-media {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+#welcome[data-pose="offer"] .messenger-stage { isolation: isolate; }
+#welcome[data-pose="offer"] .handoff-media { display: block; }
+.handoff-media :is(video, img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    visibility: hidden;
+}
+[data-pose="offer"][data-handoff] .handoff-media { opacity: 1; }
+[data-pose="offer"][data-handoff] .companion-figure { opacity: 0; }
+[data-pose="offer"][data-handoff="video"] .handoff-media video,
+[data-pose="offer"][data-handoff="still"] .handoff-media img { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+    #welcome[data-pose="offer"] .companion-figure,
+    #welcome[data-pose="offer"] .handoff-media { transition: opacity 180ms ease-in-out; }
+    #welcome[data-pose="offer"] .handoff-media { mix-blend-mode: plus-lighter; }
+}
+
+#afterLetter { margin-top: 22px; }
+#hugChoice:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+#afterLetter button {
+    border-radius: 30px;
+    background: #285b80;
+    min-height: 44px;
+    font: 600 16px "Segoe UI", sans-serif;
+    padding: 12px 20px;
+}
+#afterLetter .secondary {
+    background: white;
+    color: #285b80;
+    border: 1px solid #a3bfd1;
+}
+#afterLetter button:hover { color: white; background: #1a4363; }
+#welcome[data-pose="cheer"] .dialogue {
+    margin: 0 auto;
+    padding: 24px clamp(16px, 5vw, 32px);
+    max-width: 460px;
+    border: 1px solid #c8dbe8;
+    border-radius: 24px;
+    background: #f8fcffc9;
+}
+
+#welcome[data-pose="cheer"] #subtitle {
+    min-height: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#welcome[data-pose="cheer"] #greeting:focus { outline: none; }
+@media (max-width: 360px), (max-height: 600px) {
+    #afterLetter button { font-size: 14px; padding: 10px 12px; }
+    #afterLetter { margin-top: 10px; }
+    #welcome:has(#afterLetter:not([hidden])) .messenger-stage { width: var(--after-letter-stage, 32svh); }
+}
+
+/* Keep the screen on the chest while leaving room for 44px touch targets. */
+#welcome[data-pose="rating"] {
+    --after-letter-stage: min(100%, 424px, max(280px, 52svh));
+}
+
+/* Frame Baymax closer while his belly display is open. */
+#welcome[data-pose="rating"]:has(#ratingChoices:not([hidden])) .companion-figure {
+    mask-image: linear-gradient(#000 88%, transparent);
+}
+#welcome[data-pose="rating"]:has(#ratingChoices:not([hidden])) .companion-figure :is(img, video) {
+    transform: scale(1.52);
+    transform-origin: 50% 17%;
+}
+#welcome[data-pose="rating"] #greeting:focus { outline: none; }
+
+@media (max-width: 410px), (max-height: 600px) {
+    #welcome[data-pose="rating"]:has(#ratingChoices:not([hidden])) .companion-figure :is(img, video) {
+        transform: scale(1.72);
+    }
+}
+#ratingChoices:not([hidden]) {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 248px);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid #c8dce9;
+    border-radius: 13px;
+    background: linear-gradient(150deg, #faffff, #e7f4fd);
+    box-shadow: 0 0 14px #f8ffff, 0 0 25px #bde7ff, inset 0 0 12px white;
+}
+#ratingChoices button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #294e65;
+    font: 600 11px/1 "Segoe UI", sans-serif;
+}
+#ratingChoices button:is(:hover, :focus-visible) {
+    border-color: #7fa9c5;
+    background: #d8eaf7;
+}
+#ratingChoices button:focus-visible {
+    outline: 2px solid #285b80;
+    outline-offset: -1px;
+}
+#ratingChoices button:disabled { opacity: .65; }
+#ratingError:empty { display: none; }
+
+.smile-face {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    border: 1px solid #40738e;
+    border-radius: 50%;
+    background: #d2ebfb;
+}
+.smile-face::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 6px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #254f66;
+    box-shadow: 7px 0 #254f66;
+}
+.smile-face::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 6px;
+    right: 6px;
+    height: 4px;
+    border-bottom: 1.5px solid #254f66;
+    border-radius: 0 0 50% 50%;
+}
+#ratingChoices button:nth-child(n+4) .smile-face { background: #c9efdd; }
+#ratingChoices button:nth-child(n+4) .smile-face::after { height: 6px; }
+#ratingChoices button:nth-child(n+7) .smile-face { background: #ffebb1; }
+#ratingChoices button:nth-child(n+7) .smile-face::after {
+    height: 6px;
+    border: 0;
+    background: #254f66;
+    border-radius: 0 0 8px 8px;
+}
+#ratingChoices button:nth-child(n+9) .smile-face { background: #ffd49c; }
+#ratingChoices button:nth-child(n+9) .smile-face::before {
+    top: 8px;
+    left: 5px;
+    width: 5px;
+    height: 0;
+    border-top: 2px solid #254f66;
+    transform: rotate(-8deg);
+    box-shadow: 8px 1px #254f66;
+}
+#ratingChoices button:nth-child(n+9) .smile-face::after { left: 4px; right: 4px; height: 8px; }
+
+@keyframes smile-display-light {
+    from { opacity: 0; filter: brightness(1.35); }
+    to { opacity: 1; filter: none; }
+}
+@keyframes smile-face-light {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #ratingChoices:not([hidden]) { animation: smile-display-light .34s ease-out both; }
+    #ratingChoices button { animation: smile-face-light .28s ease-out calc(.17s + var(--face-order) * .035s) both; }
+    #ratingChoices button:focus-visible { animation: none; }
+}

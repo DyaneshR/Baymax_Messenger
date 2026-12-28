@@ -1,0 +1,292 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #F7F0E8;
+    color: #513B3B;
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9B6B66;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #806D68;
+    line-height: 1.8;
+    /* Leave room for the 100px flap when it rotates upward. */
+    margin-bottom: 116px;
+}
+
+/* Envelope */
+
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 45px;
+}
+
+.envelope {
+    flex-shrink: 0;
+    width: 280px;
+    height: 180px;
+    position: relative;
+    background: #D9BFAF;
+    perspective: 800px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #E7CFC0;
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 145px;
+    background: #FFFDF8;
+    left: 7.5%;
+    bottom: 10px;
+    padding: 20px 12px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.7;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+
+.letter p {
+    margin-bottom: 8px;
+}
+
+.letter p:last-child {
+    /* The pocket dips in the middle, leaving the sign-off visible. */
+    text-align: center;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #B88F82;
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 5;
+}
+
+.pocket {
+    position: absolute;
+    inset: 0;
+    background: #D1AD9B;
+    clip-path: polygon(
+        0 0,
+        50% 45%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #854B53;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    left: 50%;
+    top: 75px;
+    transform: translateX(-50%);
+    z-index: 6;
+    transition: opacity 0.3s ease;
+}
+
+/* Opening animation */
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-110px);
+    transition-delay: 0.3s;
+}
+
+.envelope-wrapper.open .seal {
+    opacity: 0;
+}
+
+/* Button */
+
+button {
+    background: #854B53;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #693941;
+}
+
+button:focus-visible {
+    outline: 3px solid #B88F82;
+    outline-offset: 4px;
+}
+
+.footer {
+    color: #AA8980;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (max-width: 400px) {
+    .envelope {
+        transform: scale(0.9);
+    }
+}
+
+
+/* The envelope opens first, then the full note has room to breathe. */
+#readingPanel, #letterSealed {
+    position: relative;
+    max-width: 560px;
+    margin: auto;
+    padding: clamp(24px, 6vw, 48px);
+    border: 1px solid #e8dad0;
+    background: #fffdf8;
+    box-shadow: 0 14px 40px #71504a18;
+}
+
+#delivery:has(#readingPanel:not([hidden])) {
+    width: min(100%, 720px);
+    max-width: none;
+    padding: clamp(14px, 4vw, 34px) clamp(10px, 3vw, 22px);
+}
+
+#readingPanel {
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 660px;
+    padding: clamp(142px, 32vw, 246px) clamp(23px, 6vw, 51px) clamp(25px, 8vw, 64px);
+    border-color: #d7b79e;
+    border-radius: 14px;
+    --stationery-art: url("/static/coffee-stationery.webp?v=paper-unlined1");
+    background: var(--stationery-art) center / 100% 100% no-repeat #fff7e8;
+    color: #3b2720;
+}
+
+/* Set the note directly on the stationery, inside the decorated edges. */
+.letter-reading-area {
+    padding: clamp(12px, 4vw, 28px) clamp(18px, 5vw, 38px);
+    text-shadow: 0 0 3px #fff7e8, 0 0 6px #fff7e8;
+}
+
+#readingTitle {
+    color: #783b4c;
+    font-size: clamp(29px, 6vw, 46px);
+    font-style: italic;
+    text-wrap: balance;
+}
+
+#readingPanel :is(#finishedReading, #sealLetter) {
+    color: #fff7e8;
+    background: #783b4c;
+    padding: 12px 20px;
+    min-height: 44px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+#readingPanel #finishedReading { margin-top: 20px; }
+#readingPanel :is(#finishedReading, #sealLetter):hover { background: #612c3b; }
+#readingPanel #keepReading { color: #6d3344; background: #f5e9df; }
+#readingPanel #keepReading:hover { background: #eddacc; }
+#readingPanel button:focus-visible { outline-color: #783b4c; }
+
+#readingPanel #sealConfirm {
+    padding: 12px;
+    border-radius: 10px;
+    background: #fff7e8ed;
+}
+#readingTitle:focus, #sealWarning:focus, #sealedTitle:focus { outline: none; }
+
+#letterText {
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: clamp(17px, 3vw, 19px);
+    line-height: 1.65;
+}
+
+#letterText p + p { margin-top: 1.1em; }
+#stayWithBaymax { margin-top: 24px; }
+
+#sealConfirm { margin-top: 24px; }
+#sealConfirm p { margin-bottom: 12px; line-height: 1.5; }
+#sealConfirm button { display: inline-block; margin: 5px; }
+#keepReading { color: #773f48; background: #f4e9e1; }
+#keepReading:hover { background: #ecdad0; }
+
+#deliveryError:not(:empty) {
+    margin: 16px auto 0;
+    color: #873847;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #readingPanel:not([hidden]) { animation: paper-appear .24s ease-out; }
+    #readingPanel.sealing { animation: paper-away .44s ease-in both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #envelope .flap, #envelope .letter, #envelope .seal {
+        transition: none;
+    }
+}
+
+@keyframes paper-appear {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes paper-away {
+    to { opacity: 0; transform: translateY(12px) scale(.98); }
+}

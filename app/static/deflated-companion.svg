@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -38 480 460">
+    <defs>
+        <radialGradient id="bmBody" cx=".58" cy=".39" r=".80">
+            <stop stop-color="#fff"/>
+            <stop offset=".38" stop-color="#fbfaf8"/>
+            <stop offset=".62" stop-color="#f2f1ee"/>
+            <stop offset=".82" stop-color="#e4e3e1"/>
+            <stop offset="1" stop-color="#d0d2d3"/>
+        </radialGradient>
+        <radialGradient id="bmHead" cx=".62" cy=".28" r=".78">
+            <stop stop-color="#fff"/>
+            <stop offset=".42" stop-color="#f9f8f6"/>
+            <stop offset=".76" stop-color="#ebeae7"/>
+            <stop offset=".96" stop-color="#d1d1d1"/>
+            <stop offset="1" stop-color="#bcc0c3"/>
+        </radialGradient>
+        <radialGradient id="bmLeg" cx=".58" cy=".62" r=".62">
+            <stop stop-color="#eeece9"/>
+            <stop offset=".56" stop-color="#e7e5e1"/>
+            <stop offset=".84" stop-color="#c4c4c4"/>
+            <stop offset="1" stop-color="#a4a8ac"/>
+        </radialGradient>
+        <radialGradient id="bmArm" cx=".63" cy=".27" r=".78">
+            <stop stop-color="#fcfbfa"/>
+            <stop offset=".52" stop-color="#edece9"/>
+            <stop offset=".84" stop-color="#c8c9ca"/>
+            <stop offset="1" stop-color="#a8adb2"/>
+        </radialGradient>
+        <radialGradient id="bmShade">
+            <stop stop-color="#48506c" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#545a79" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <g class="bm-resting">
+        <ellipse cx="238" cy="382" rx="238" ry="29" fill="url(#bmShade)"/>
+        <g class="bm-slump">
+            <path fill="url(#bmArm)" d="M238 345Q318 286 399 304C444 314 456 352 431 366Q348 396 238 345"/>
+            <path fill="url(#bmLeg)" d="M367 328Q458 304 464 353Q467 377 433 377L367 367Z"/>
+            <path fill="url(#bmBody)" d="M114 366C109 299 173 286 233 293C274 297 285 278 332 294C362 303 423 319 425 351Q427 379 359 380L185 380Z"/>
+            <path d="M239 294q22 4 36 27m-51-25q20 4 28 16m119 1q-20 3-39 21" fill="none" stroke="#bec5d6" stroke-width="2" opacity=".55"/>
+            <path fill="url(#bmArm)" d="M106 333C61 315 13 340 21 373Q25 385 76 381L150 370Z"/>
+            <path fill="url(#bmArm)" d="M266 343C311 323 398 321 416 355Q430 384 386 385L252 385Z"/>
+            <g fill="url(#bmArm)">
+                <path d="M266 345C234 341 209 377 225 384C239 390 256 369 267 367Z"/>
+                <path d="M293 341C260 334 227 379 251 388C267 393 278 366 298 366Z"/>
+                <path d="M316 341C289 334 253 373 271 386Q294 397 321 365Z"/>
+            </g>
+            <g transform="translate(146 339) rotate(-9)">
+                <path d="M-70 4C-68-40-31-56 10-52C50-48 72-30 69 6Q65 45 0 44Q-69 43-70 4" fill="url(#bmHead)"/>
+                <g stroke="#9ea3b6" stroke-width="1" fill="#e7ebf3">
+                    <circle cx="-31" cy="8" r="10"/>
+                    <circle cx="28" cy="8" r="10"/>
+                </g>
+                <path d="M-41 8Q-10 13 38 8" fill="none" stroke="#222734" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+        </g>
+    </g>
+</svg>
