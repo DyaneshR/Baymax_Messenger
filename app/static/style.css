@@ -62,14 +62,14 @@ h1 {
     width: 280px;
     height: 180px;
     position: relative;
-    background: #9fb3be;
+    background: #D9BFAF;
     perspective: 800px;
 }
 
 .envelope-back {
     position: absolute;
     inset: 0;
-    background: #d9e2e6;
+    background: #E7CFC0;
 }
 
 .letter {
@@ -104,7 +104,7 @@ h1 {
     height: 0;
     border-left: 140px solid transparent;
     border-right: 140px solid transparent;
-    border-top: 100px solid #819dab;
+    border-top: 100px solid #B88F82;
     transform-origin: top;
     transition: transform 0.7s ease;
     z-index: 5;
@@ -113,7 +113,7 @@ h1 {
 .pocket {
     position: absolute;
     inset: 0;
-    background: #b4c7cf;
+    background: #D1AD9B;
     clip-path: polygon(
         0 0,
         50% 45%,
@@ -128,7 +128,7 @@ h1 {
     position: absolute;
     width: 38px;
     height: 38px;
-    background: var(--winter-accent);
+    background: #854B53;
     color: white;
     border-radius: 50%;
     display: grid;
@@ -296,4 +296,49 @@ button:focus-visible {
 
 @keyframes paper-away {
     to { opacity: 0; transform: translateY(12px) scale(.98); }
+}
+
+/* A little café receipt tucked under the last wish. */
+#coffeeReceipt {
+    width: min(100%, 24rem);
+    margin: 2rem auto 0;
+    padding: 1.3rem clamp(14px, 4vw, 28px) 2rem;
+    background: linear-gradient(155deg, #fffaf0, #f2e6d3);
+    color: #513a29;
+    font: 500 1rem/1.45 "Courier New", monospace;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%);
+}
+.receipt-face { width: 72px; display: block; margin: 0 auto .4rem; }
+#receiptTitle { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+.receipt-script { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed #9d8068; font: italic 1.6rem Georgia, serif; }
+.receipt-items { list-style: none; padding: .5rem 0 1rem; border-bottom: 1px dashed #9d8068; }
+.receipt-question { margin: .8rem 0 .25rem; font-weight: bold; }
+#receiptActions:not([hidden]) { display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; gap: 8px; }
+#receiptActions button { font: inherit; min-height: 44px; padding: .4rem .65rem; border-radius: 9px; }
+#acceptDeal { background: #63432e; color: #fff9ef; }
+.willsy-lane { display: grid; place-items: center; padding-block: 15px; }
+#askWillsy { background: transparent; border: 1px solid #806149; color: #513a29; }
+#receiptFollowup[data-hop="right"] { transform: translate(10px,-10px) rotate(3deg); }
+#receiptFollowup[data-hop="left"] { transform: translate(-10px,10px) rotate(-4deg); }
+@media (prefers-reduced-motion: no-preference) { #receiptFollowup { transition: transform .2s ease-out; } }
+@media (prefers-reduced-motion: reduce) { #receiptFollowup[data-hop] { transform: none; } }
+#receiptReply { font-size: .93rem; }
+#receiptReply:not(:empty) { margin: .5rem 0; }
+.receipt-doodles { display: block; margin-top: .6rem; }
+
+#receiptFollowup:not([hidden]) {
+    display: inline-block;
+    max-width: calc(100% - 2rem);
+    min-height: 44px;
+    margin: .75rem 0;
+    font: inherit;
+    color: #513a29;
+    padding: .4rem .75rem;
+    border: 1px solid #c2a68a;
+    border-radius: .85rem .15rem .85rem .85rem;
+    background: #fffaf0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #receiptFollowup:not([hidden]) { animation: paper-appear .18s ease-out; }
 }

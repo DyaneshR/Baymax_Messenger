@@ -11,9 +11,9 @@
     sprite.width = sprite.height = 32;
     const brush = sprite.getContext("2d");
     const glow = brush.createRadialGradient(14, 17, 4, 16, 16, 16);
-    glow.addColorStop(0, "white");
-    glow.addColorStop(.55, "rgba(255,255,255,.92)");
-    glow.addColorStop(1, "rgba(255,255,255,0)");
+    glow.addColorStop(0, "#74afd5");
+    glow.addColorStop(.55, "rgba(110,167,205,.92)");
+    glow.addColorStop(1, "rgba(110,167,205,0)");
     brush.fillStyle = glow;
     brush.fillRect(0, 0, 32, 32);
 
@@ -72,7 +72,7 @@
     .winter-sky {
         position: fixed; inset: 0; width: 100%; height: 100%;
         pointer-events: none; z-index: -1;
-        background: radial-gradient(ellipse at 50% 40%, #d9dada, #b7bec1);
+        background: radial-gradient(ellipse at 50% 35%, #eff5fb 5%, #e5f0f8 96%);
     }
     #wishPage {
         width: min(90%, 36rem);

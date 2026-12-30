@@ -41,13 +41,94 @@ function setupAfterLetter(scene, delivery, say) {
     let wishIndex = 0;
     const openWish = document.getElementById("openWish");
     const nextWish = document.getElementById("nextWish");
+
+    const receipt = document.getElementById("coffeeReceipt");
+    const receiptActions = document.getElementById("receiptActions");
+    const deal = document.getElementById("acceptDeal");
+    const willsy = document.getElementById("askWillsy");
+    const receiptReply = document.getElementById("receiptReply");
+    let willsyTaps = 0;
+    const followup = document.getElementById("receiptFollowup");
+    async function tapReceipt(event) {
+        const button = event.currentTarget;
+        if (button.disabled || button !== (willsyTaps ? followup : willsy)) return;
+        if (willsyTaps < 2) {
+            button.disabled = deal.disabled = true;
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 12000);
+            try {
+                const response = await fetch("/receipt-tap", {
+                    method: "POST", signal: controller.signal,
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        round_id: document.getElementById("guessForm").dataset.round,
+                        choice: willsyTaps === 0 ? "willsy" : "no-willsy"
+                    })
+                });
+                if (!response.ok) throw new Error("Receipt unavailable");
+            } catch {
+                receiptReply.textContent = "That tap didn’t go through. Try again?";
+                return;
+            } finally {
+                clearTimeout(timeout);
+                button.disabled = deal.disabled = false;
+            }
+        }
+        document.getElementById("receiptPrompt").textContent = "Deal?";
+        willsyTaps++;
+        receiptReply.textContent = "";
+        willsy.disabled = true;
+        followup.hidden = false;
+        if (willsyTaps === 1) {
+            followup.textContent = willsy.dataset.firstReply;
+        } else {
+            const toRight = willsyTaps % 2 === 0;
+            followup.dataset.hop = toRight ? "right" : "left";
+            followup.textContent = toRight
+                ? willsy.dataset.secondReply
+                : "I checked the receipt again. It still says one scoop.";
+        }
+        followup.focus();
+    }
+    willsy.addEventListener("click", tapReceipt);
+    followup.addEventListener("click", tapReceipt);
+    deal.addEventListener("click", async () => {
+        if (deal.disabled) return;
+        deal.disabled = willsy.disabled = followup.disabled = true;
+        receiptReply.textContent = "One moment…";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12000);
+        try {
+            const response = await fetch("/coffee-deal", {
+                method: "POST", signal: controller.signal,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({round_id: document.getElementById("guessForm").dataset.round})
+            });
+            if (!response.ok) throw new Error("Deal unavailable");
+            const result = await response.json();
+            if (!(ratingPreview ? result.preview : result.saved)) throw new Error("Deal unavailable");
+            followup.hidden = true;
+            receiptActions.hidden = true;
+            document.getElementById("receiptPrompt").hidden = true;
+            receiptReply.textContent = "Deal! One coffee, one ice cream. I shall bring a spoon.";
+            receiptReply.focus();
+        } catch {
+            receiptReply.textContent = "That didn’t go through. Tap Deal! to try again.";
+            deal.disabled = followup.disabled = false;
+            willsy.disabled = willsyTaps > 0;
+        } finally {
+            clearTimeout(timeout);
+        }
+    });
+
     function showNextWish() {
         wishIndex++;
         scene.hidden = true;
         document.getElementById("wishPage").hidden = false;
         document.getElementById("wishMessage").textContent = wishes[wishIndex];
         nextWish.hidden = wishIndex >= wishes.length - 1;
-        document.getElementById("wishTitle").focus();
+        receipt.hidden = !nextWish.hidden;
+        document.getElementById("wishMessage").focus();
     }
     openWish.addEventListener("click", showNextWish);
     nextWish.addEventListener("click", showNextWish);
@@ -109,6 +190,10 @@ function setupAfterLetter(scene, delivery, say) {
         scene.dataset.pose = "cheer";
         say("Happy New Year!", wishes[0]);
         openWish.hidden = wishes.length < 2;
+        if (openWish.hidden) {
+            scene.append(receipt);
+            receipt.hidden = false;
+        }
         greeting.focus();
     }
 

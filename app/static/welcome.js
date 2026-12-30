@@ -147,7 +147,6 @@ function showClue(result) {
         ], { duration: 720, easing: "ease-out" });
     }
     say(headings[step - 1] || "Still here!", result.clue);
-    nickname.select();
 }
 
 async function offerLetter(keepsakes, successLine) {
@@ -175,7 +174,8 @@ async function offerLetter(keepsakes, successLine) {
 guessForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (checkButton.disabled || guessForm.hidden) return;
-    const name = nickname.value.trim();
+    const submitted = nickname.value;
+    const name = submitted.trim();
     if (!name) {
         guessError.textContent = "Please enter a nickname.";
         nickname.focus();
@@ -185,9 +185,12 @@ guessForm.addEventListener("submit", async (event) => {
     guessError.textContent = "";
     delete welcome.dataset.reaction;
     checkButton.disabled = true;
-    nickname.readOnly = true;
+    checkButton.textContent = "Checking…";
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
         const response = await fetch("/guess", {
+            signal: controller.signal,
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ round_id: guessForm.dataset.round, nickname: name })
@@ -213,13 +216,18 @@ guessForm.addEventListener("submit", async (event) => {
             say("So close!", result.clue);
         } else {
             showClue(result);
+            if (nickname.value === submitted && document.activeElement === nickname) {
+                nickname.select();
+            }
         }
     } catch {
-        guessError.textContent = "I couldn’t check that. Please try again.";
+        guessError.textContent = controller.signal.aborted
+            ? "That check took too long. Tap Check to try again."
+            : "I couldn’t check that. Please try again.";
     } finally {
+        window.clearTimeout(timeout);
         checkButton.disabled = false;
-        nickname.readOnly = false;
-        if (!guessForm.hidden) nickname.focus();
+        checkButton.textContent = "Check";
     }
 });
 

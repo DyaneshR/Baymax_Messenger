@@ -8,7 +8,7 @@
 
     <title>A Little Something For You</title>
 
-    <link rel="stylesheet" href="/static/style.css?v=winter-ink1">
+    <link rel="stylesheet" href="/static/style.css?v=brown-envelope4">
     <link rel="stylesheet" href="/static/welcome.css?v=nickname-layout2">
     <link rel="stylesheet" href="/static/reactions.css?v=deflation1">
     {% from 'theme.html' import page_styles, snowfall %}
@@ -94,8 +94,26 @@
 
     <section id="wishPage" aria-labelledby="wishTitle" hidden>
         <h1 id="wishTitle" tabindex="-1">A wish for you</h1>
-        <p id="wishMessage"></p>
+        <p id="wishMessage" tabindex="-1"></p>
         <button id="nextWish" type="button" hidden>Next wish</button>
+        <article id="coffeeReceipt" aria-labelledby="receiptTitle" hidden>
+            <svg class="receipt-face" viewBox="0 0 90 56" aria-hidden="true">
+                <ellipse cx="45" cy="28" rx="37" ry="21" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M31 28h28" stroke="currentColor" stroke-width="2"/>
+                <g fill="currentColor"><circle cx="31" cy="28" r="3.5"/><circle cx="59" cy="28" r="3.5"/></g>
+            </svg>
+            <h2 id="receiptTitle">Baymax’s follow-up note</h2>
+            <p class="receipt-script">You owe me…</p>
+            <ul class="receipt-items"><li>1 coffee</li><li>1 ice cream</li></ul>
+            <p class="receipt-question" id="receiptPrompt">Deal? Psst… try Willsy?</p>
+            <div id="receiptActions">
+                <button type="button" id="acceptDeal">Deal!</button>
+                <div class="willsy-lane"><button type="button" id="askWillsy" data-first-reply="No Willsy 🥹" data-second-reply="I asked the scoop. It still votes for ice cream.">Willsy?</button></div>
+            </div>
+            <button type="button" id="receiptFollowup" hidden></button>
+            <p id="receiptReply" role="status" aria-live="polite" tabindex="-1"></p>
+            <span class="receipt-doodles" aria-hidden="true">☕ · 🍦</span>
+        </article>
     </section>
 
     <main class="container" id="delivery" tabindex="-1" hidden>
@@ -154,8 +172,8 @@
     </main>
 
     <script src="/static/script.js?v=hintlink1"></script>
-    <script src="/static/reactions.js?v=hug-invite2"></script>
-    <script src="/static/welcome.js?v=nickname-layout2"></script>
+    <script src="/static/reactions.js?v=receipt-followup3"></script>
+    <script src="/static/welcome.js?v=guess-retry1"></script>
 
 </body>
 </html>

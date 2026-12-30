@@ -227,6 +227,21 @@ async def save_hug(payload: HugAnswer, request: Request, response: Response):
     return await save_feedback(payload, request, response, "hug-choices", {"answer": payload.answer})
 
 
+class ReceiptTap(RoundRequest):
+    choice: Literal["willsy", "no-willsy"]
+
+
+@app.post("/receipt-tap")
+async def save_receipt_tap(payload: ReceiptTap, request: Request, response: Response):
+    return await save_feedback(payload, request, response, f"coffee-deals/{payload.choice}",
+                               {"choice": payload.choice, "step": 1 if payload.choice == "willsy" else 2})
+
+
+@app.post("/coffee-deal")
+async def accept_coffee_deal(payload: RoundRequest, request: Request, response: Response):
+    return await save_feedback(payload, request, response, "coffee-deals", {"answer": "deal"})
+
+
 async def save_feedback(payload: RoundRequest, request: Request, response: Response, folder: str, fields: dict):
     response.headers["Cache-Control"] = "no-store"
     state = get_round(payload, request)
